@@ -20,26 +20,26 @@ else Q <= {Q[2:0], sin};   // shift left, sin enters at LSB
 Serial output: sout = Q[3]   (the bit about to be shifted out)
 
 ## Design / RTL Program
-module shift_reg (
+    module shift_reg (
     input  wire       clk,   // clock
     input  wire       rst,   // asynchronous active-high reset
     input  wire       sin,   // serial input
     output wire       sout,  // serial output (MSB, about to shift out)
     output reg  [3:0] Q      // parallel output
-);
-    always @(posedge clk or posedge rst) begin
+    );
+     always @(posedge clk or posedge rst) begin
         if (rst)
             Q <= 4'b0000;
         else
             Q <= {Q[2:0], sin};   // shift left, sin enters at LSB
-    end
+     end
  
     assign sout = Q[3];
-endmodule
+    endmodule
 
 
 ## Testbench Program
-module tb6;
+    module tb6;
     reg  clk, rst, sin;
     wire sout;
     wire [3:0] Q;
@@ -86,7 +86,7 @@ module tb6;
  
         #20 $finish;
     end
-endmodule
+    endmodule
 
 
 
